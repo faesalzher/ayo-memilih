@@ -32,7 +32,7 @@
 
 @keyframes ink-hand-glow {
   0%, 100% { filter: drop-shadow(0 0 0.6cqw #f58f20); }
-  50% { filter: drop-shadow(0 0 2.4cqw #f58f20) drop-shadow(0 0 1cqw #ffd54a); }
+  50% { filter: drop-shadow(0 0 1.8cqw #f58f20); }
 }
 
 .ink-hand-image {

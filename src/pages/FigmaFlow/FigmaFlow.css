@@ -259,7 +259,7 @@
   font-size: 12.5cqw;
   line-height: 1;
   animation: idle-quiz-float 1.8s ease-in-out infinite;
-  will-change: transform, box-shadow;
+  will-change: transform;
 }
 .idle-activity-characters img {
   width: 39%;
@@ -621,7 +621,7 @@
 
 @keyframes guide-next-glow {
   0%, 100% { filter: drop-shadow(0 0 0 #ffb11f00); }
-  50% { filter: drop-shadow(0 0 1.2cqw #ffb11fcc) drop-shadow(0 0 2.4cqw #ffd45a88); }
+  50% { filter: drop-shadow(0 0 1.8cqw #ffb11fcc); }
 }
 
 .candidate-frame > .flow-header,
