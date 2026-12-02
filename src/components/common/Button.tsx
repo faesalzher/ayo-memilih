@@ -13,7 +13,7 @@ type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
   rightIcon?: ReactNode
   fullWidth?: boolean
   loading?: boolean
-  sfx?: SfxKey
+  sfx?: SfxKey | null
 }
 
 export default function Button({
@@ -45,7 +45,7 @@ export default function Button({
       {...props}
       className={classes}
       onClick={(event) => {
-        audioManager.playSfx(sfx)
+        if (sfx) audioManager.playSfx(sfx)
         onClick?.(event)
       }}
       type={type}

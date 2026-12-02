@@ -42,24 +42,6 @@
   background: var(--color-cream-warm);
 }
 
-@media all {
-  .idle-frame > .figma-asset[src$='a2f45.png'],
-  .idle-frame > .figma-asset[src$='d918e.png'] {
-    transform-origin: 50% 95%;
-    animation: idle-character-sway 4.5s ease-in-out infinite;
-  }
-
-  .idle-frame > .figma-asset[src$='d918e.png'] {
-    animation-duration: 5.2s;
-    animation-delay: -2.6s;
-  }
-}
-
-@keyframes idle-character-sway {
-  0%, 100% { transform: rotate(-1.5deg); }
-  50% { transform: rotate(1.5deg) translateY(-0.7cqw); }
-}
-
 .idle-kpu-header {
   position: absolute;
   z-index: 2;
@@ -217,27 +199,134 @@
   outline-offset: 0.3cqw;
 }
 
-.idle-start {
+.idle-activities {
+  position: absolute;
   z-index: 3;
-  top: 149.6cqw;
-  left: 50cqw;
-  translate: -50% 0;
-  width: 32cqw;
-  height: 10cqw;
-  padding: 0;
+  top: 100cqw;
+  left: 11cqw;
+  display: grid;
+  width: 78cqw;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3cqw;
+}
+
+.idle-activity {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 10cqw;
+  padding: 2.5cqw;
+  flex-direction: column;
+  align-items: center;
+  border: 0;
+  border-radius: 2.5cqw;
+  background: #fcfbf9;
+  box-shadow: 0 0.8cqw 2cqw rgba(0, 0, 0, 0.22);
+  text-align: center;
+  animation: idle-slide-up 0.6s ease both;
+}
+
+.idle-activity::before {
+  position: absolute;
+  top: -1cqw;
+  left: 50%;
+  width: 13cqw;
+  height: 3.2cqw;
+  background: rgba(245, 200, 120, 0.85);
+  box-shadow: 0 0.2cqw 0.4cqw rgba(0, 0, 0, 0.12);
+  content: '';
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+.idle-activity:nth-child(2) { animation-delay: 0.15s; }
+.idle-activity-icon,
+.idle-activity-characters {
+  display: flex;
+  width: 100%;
+  height: 19cqw;
+  align-items: center;
   justify-content: center;
-  gap: 2cqw;
+  gap: 0;
+}
+.idle-activity-icon {
+  width: 15cqw;
+  height: 15cqw;
+  margin: 2cqw 0;
+  border-radius: 4cqw;
+  color: var(--color-white);
+  background: var(--color-candidate-red);
+  box-shadow: inset 0 -0.8cqw 0 #85070f;
+  font-size: 12.5cqw;
+  line-height: 1;
+  animation: idle-quiz-float 1.8s ease-in-out infinite;
+  will-change: transform, box-shadow;
+}
+.idle-activity-characters img {
+  width: 39%;
+  height: 100%;
+  flex: 0 0 39%;
+  object-fit: contain;
 }
 
-.idle-start .figma-asset {
-  position: static;
-  flex: 0 0 auto;
-  width: 4.91cqw;
-  height: 4.91cqw;
+.idle-activity-characters img:first-child {
+  height: 93%;
+  align-self: flex-end;
+  margin-right: -4%;
+  animation: idle-character-bob 2.6s ease-in-out infinite;
 }
 
-.idle-start span {
-  font-family: var(--font-display);
+.idle-activity-characters img:last-child {
+  align-self: flex-end;
+  animation: idle-character-bob 2.6s ease-in-out 0.35s infinite;
+}
+
+@keyframes idle-quiz-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0) scale(1);
+    box-shadow: inset 0 -0.8cqw 0 #85070f, 0 0 0 rgba(200, 16, 46, 0);
+  }
+  45% {
+    transform: translateY(-2.4cqw) rotate(-7deg) scale(1.12);
+    box-shadow: inset 0 -0.8cqw 0 #85070f, 0 0 1.8cqw rgba(200, 16, 46, 0.38);
+  }
+  65% { transform: translateY(-1.2cqw) rotate(5deg) scale(1.06); }
+}
+
+@keyframes idle-character-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.7cqw); }
+}
+.idle-activity h2 {
+  margin: 1cqw 0;
+  color: var(--color-primary);
+  font-size: 3.4cqw;
+  line-height: 1.15;
+  font-weight: 400;
+}
+.idle-activity p {
+  margin: 0 0 2cqw;
+  font-size: 2.8cqw;
+  line-height: 1.25;
+}
+.idle-play.ui-button {
+  width: 100%;
+  min-height: max(44px, 10cqw);
+  margin-top: auto;
+  padding: 1cqw;
+  border: 0.35cqw solid white;
+  border-radius: var(--radius-pill);
+  color: white;
+  background: var(--figma-orange);
+  box-shadow: inset 0 -1.1cqw 0 #d6940a, 0 0.45cqw 0 #d9d9d9;
+  font-size: 3.4cqw;
+  transition: transform 140ms ease;
+}
+.idle-play:hover { transform: translateY(-0.5cqw); }
+.idle-play:active { transform: translateY(0.5cqw); }
+.idle-play:focus-visible { outline: 0.45cqw solid #153f8a; outline-offset: 0.3cqw; }
+@media (prefers-reduced-motion: reduce) {
+  .idle-activity { animation: none; }
+  .idle-activity-characters img { animation: none; }
 }
 
 .guide-frame,

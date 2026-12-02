@@ -19,6 +19,13 @@ npm run desktop:win
 
 Installer akan dibuat di folder `release`. Untuk membuat build aplikasi tanpa installer, jalankan `npm run desktop:dir`.
 
+## Quiz edukasi
+
+Beranda menyediakan pilihan Quiz dan simulasi e-Voting. Soal, pilihan, kunci, dan penjelasan Quiz dapat diperbarui di `src/data/quizQuestions.ts`; gunakan empat pilihan dengan satu jawaban benar untuk setiap soal. Skor Quiz hanya tersimpan selama sesi dan tidak memengaruhi hasil voting. Setelah 120 detik tanpa aktivitas, sesi kembali ke beranda.
+
+Pada Quiz, gunakan panah untuk melihat kembali pertanyaan yang sudah dijawab; jawabannya tetap terkunci. Panah berikutnya aktif setelah pertanyaan dijawab dan membuka hasil pada soal terakhir.
+Suara jawaban benar dan salah menggunakan file lokal di `public/audio/sfx` dan berhenti saat berpindah pertanyaan atau keluar dari Quiz.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)

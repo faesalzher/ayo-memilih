@@ -45,7 +45,13 @@ function TypingText({ text, onTypingChange }: { text: string; onTypingChange: (t
   )
 }
 
-export default function TutorialBubble({ speaker, children }: { speaker: TutorialSpeaker; children: ReactNode }) {
+export default function TutorialBubble({ speaker, children, autoCollapse = true, showPair = false, className = '' }: {
+  speaker: TutorialSpeaker
+  children: ReactNode
+  autoCollapse?: boolean
+  showPair?: boolean
+  className?: string
+}) {
   const [avatarHidden, setAvatarHidden] = useState(false)
   const [talking, setTalking] = useState(false)
   const [collapsedText, setCollapsedText] = useState<string | null>(null)
@@ -55,15 +61,15 @@ export default function TutorialBubble({ speaker, children }: { speaker: Tutoria
   const collapsed = collapsedText === text
 
   useEffect(() => {
-    if (talking) return
+    if (!autoCollapse || talking) return
     const id = window.setTimeout(() => setCollapsedText(text), COLLAPSE_DELAY_MS)
     return () => window.clearTimeout(id)
-  }, [talking, text])
+  }, [autoCollapse, talking, text])
 
   return (
     <motion.div
       key={speaker}
-      className={`tutorial-bubble tutorial-bubble--${speaker}${isLong ? ' tutorial-bubble--wide' : ''}`}
+      className={`tutorial-bubble tutorial-bubble--${speaker}${isLong ? ' tutorial-bubble--wide' : ''}${className ? ` ${className}` : ''}`}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.3, ease: 'easeOut' }}
@@ -72,7 +78,13 @@ export default function TutorialBubble({ speaker, children }: { speaker: Tutoria
         <span className="tutorial-bubble-name">{name}</span>
         <TypingText key={text} text={text} onTypingChange={setTalking} />
       </div>
-      {!avatarHidden && (
+      {!avatarHidden && (showPair ? (
+        <div className="tutorial-bubble-avatars" aria-hidden="true">
+          {Object.entries(SPEAKERS).map(([id, character]) => (
+            <img key={id} className={`tutorial-bubble-avatar${talking ? ' is-talking' : ''}`} src={character.avatar} alt="" draggable={false} />
+          ))}
+        </div>
+      ) : (
         <img
           className={`tutorial-bubble-avatar${talking ? ' is-talking' : ''}${collapsed ? ' is-collapsed' : ''}`}
           src={avatar}
@@ -83,7 +95,7 @@ export default function TutorialBubble({ speaker, children }: { speaker: Tutoria
           onClick={collapsed ? () => setCollapsedText(null) : undefined}
           onError={() => setAvatarHidden(true)}
         />
-      )}
+      ))}
     </motion.div>
   )
 }

@@ -19,22 +19,10 @@ import './FigmaFlow.css'
 
 type Screen = 'idle' | 'guide' | 'candidates' | 'details'
 
-function FlatButton({
-  children,
-  className = '',
-  onClick,
-}: {
-  children: ReactNode
-  className?: string
-  onClick: () => void
-}) {
-  return <Button className={`flow-button ${className}`} onClick={onClick}>{children}</Button>
-}
-
-const IDLE_TAGLINE = 'SIMULASI EDUKASI PEMILIHAN UMUM'
+const IDLE_TAGLINE = 'EDUKASI PEMILIHAN UMUM'
 const IDLE_TYPE_INTERVAL_MS = 28
 
-function IdleScreen({ onStart }: { onStart: () => void }) {
+function IdleScreen({ onStart, onStartQuiz }: { onStart: () => void; onStartQuiz: () => void }) {
   useEffect(() => {
     audioManager.playBgm('idle')
   }, [])
@@ -65,12 +53,27 @@ function IdleScreen({ onStart }: { onStart: () => void }) {
         <span className="idle-tagline-rest" aria-hidden="true">{IDLE_TAGLINE.slice(typedCount)}</span>
       </p>
       <img className="idle-title" src="/idle-assets/ayo-memilih-title.svg" alt="Ayo Memilih" />
-      <FigmaAsset file="a2f45.png" {...position(110, 947, 429, 677)} />
-      <FigmaAsset file="d918e.png" {...position(501, 863, 433, 761)} />
-      <FlatButton className="idle-start" onClick={onStart}>
-        <FigmaAsset file="a2ccf.svg" {...position(39, 10, 53, 53)} />
-        <span>MULAI</span>
-      </FlatButton>
+      <div className="idle-activities">
+        <article className="idle-activity">
+          <div className="idle-activity-icon" aria-hidden="true">?</div>
+          <h2>QUIZ</h2>
+          <p>Uji pengetahuanmu!</p>
+          <Button className="idle-play" onClick={onStartQuiz} aria-label="Mulai Quiz">
+            <span aria-hidden="true">▶</span> MULAI
+          </Button>
+        </article>
+        <article className="idle-activity">
+          <div className="idle-activity-characters" aria-hidden="true">
+            <img src="/figma-assets/a2f45.png" alt="" />
+            <img src="/figma-assets/d918e.png" alt="" />
+          </div>
+          <h2>SIMULASI PEMILIHAN</h2>
+          <p>Belajar mengenal proses pemilihan!</p>
+          <Button className="idle-play" onClick={onStart} aria-label="Mulai Simulasi Pemilihan">
+            <span aria-hidden="true">▶</span> MULAI
+          </Button>
+        </article>
+      </div>
       {adminOpen && <AdminAccessDialog onClose={() => setAdminOpen(false)} />}
       <img className="idle-social" src="/idle-assets/sosmed-kpu.png" alt="Media sosial KPU Kota Batu" />
     </ScreenBackground>
@@ -235,10 +238,12 @@ function CandidateScreen({
 
 function FigmaFlow({
   onStartVoting,
+  onStartQuiz,
   onSessionActiveChange,
   initialScreen = 'idle',
 }: {
   onStartVoting: () => void
+  onStartQuiz: () => void
   onSessionActiveChange?: (active: boolean) => void
   initialScreen?: 'idle' | 'candidates'
 }) {
@@ -261,7 +266,7 @@ function FigmaFlow({
 
   return (
     <main className="figma-host">
-      {screen === 'idle' && <IdleScreen onStart={() => {
+      {screen === 'idle' && <IdleScreen onStartQuiz={onStartQuiz} onStart={() => {
         audioManager.playBgm('gameplay')
         setScreen('guide')
       }} />}

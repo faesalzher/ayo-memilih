@@ -1,6 +1,7 @@
 export const AUDIO_VOLUME = {
   idleBgm: 0.4,
   gameplayBgm: 0.35,
+  quizBgm: 0.35,
   buttonSfx: 0.55,
   interactionSfx: 0.65,
   successSfx: 0.75,
@@ -17,6 +18,7 @@ export const AUDIO_TIMING = {
 export const BGM_SRC = {
   idle: '/audio/bgm/BGM_Yummy_Flavor_64kbps.mp3',
   gameplay: '/audio/bgm/play-bgm.ogg',
+  quiz: '/audio/bgm/quiz-bgm.mp3',
 } as const
 
 export type BgmKey = keyof typeof BGM_SRC
@@ -24,6 +26,7 @@ export type BgmKey = keyof typeof BGM_SRC
 export const BGM_VOLUME: Record<BgmKey, number> = {
   idle: AUDIO_VOLUME.idleBgm,
   gameplay: AUDIO_VOLUME.gameplayBgm,
+  quiz: AUDIO_VOLUME.quizBgm,
 }
 
 export const SFX_SRC = {
@@ -43,6 +46,8 @@ export const SFX_SRC = {
   stepReveal: '/audio/sfx/long-pop.ogg',
   ballotHit: '/audio/sfx/ballot-hit.mp3',
   ballotPunch: '/audio/sfx/ballot-punch.mp3',
+  quizCorrect: '/audio/sfx/correct-asnwer.mp3',
+  quizWrong: '/audio/sfx/wrong-answer.mp3',
 } as const
 
 export type SfxKey = keyof typeof SFX_SRC
@@ -66,4 +71,6 @@ export const SFX_CATEGORY: Record<SfxKey, SfxCategory> = {
   stepReveal: 'interactionSfx',
   ballotHit: 'interactionSfx',
   ballotPunch: 'interactionSfx',
+  quizCorrect: 'successSfx',
+  quizWrong: 'interactionSfx',
 }

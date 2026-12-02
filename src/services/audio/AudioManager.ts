@@ -22,6 +22,8 @@ class AudioManager {
   private bgmKey: BgmKey | null = null
   private activeSfx = 0
   private muted = false
+  private quizSfx: AudioBufferSourceNode | null = null
+  private quizSfxRequest = 0
 
   setMuted(value: boolean) {
     this.muted = value
@@ -60,6 +62,49 @@ class AudioManager {
         source.start()
       })
       .catch((error: unknown) => console.warn(`Gagal memutar SFX ${key}`, error))
+  }
+
+  playQuizAnswer(isCorrect: boolean) {
+    this.stopQuizAnswer()
+    const request = this.quizSfxRequest
+    const key = isCorrect ? 'quizCorrect' : 'quizWrong'
+    try {
+      const graph = this.ensureGraph()
+      if (!graph) {
+        console.warn('Audio tidak tersedia untuk jawaban Quiz')
+        return
+      }
+      const { ctx, sfxBus } = graph
+      this.getBuffer(ctx, SFX_SRC[key])
+        .then((buffer) => {
+          if (request !== this.quizSfxRequest) return
+          const gain = ctx.createGain()
+          gain.gain.value = AUDIO_VOLUME[SFX_CATEGORY[key]]
+          gain.connect(sfxBus)
+          const source = ctx.createBufferSource()
+          source.buffer = buffer
+          source.connect(gain)
+          source.start()
+          this.quizSfx = source
+          this.duckBgm(graph)
+          source.onended = () => {
+            if (this.quizSfx === source) this.quizSfx = null
+            gain.disconnect()
+            this.releaseBgm(graph)
+          }
+        })
+        .catch((error: unknown) => console.warn(`Gagal memutar SFX ${key}`, error))
+    } catch (error: unknown) {
+      console.warn(`Gagal memutar SFX ${key}`, error)
+    }
+  }
+
+  stopQuizAnswer() {
+    this.quizSfxRequest += 1
+    if (!this.quizSfx) return
+    const source = this.quizSfx
+    this.quizSfx = null
+    source.stop()
   }
 
   private ensureGraph(): AudioGraph | null {
